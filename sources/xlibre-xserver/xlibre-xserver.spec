@@ -409,7 +409,7 @@ rm -f %{buildroot}%{_sysconfdir}/X11/xorg.conf.d/*.debian
 %{_libdir}/xorg/modules/%{module_abi_dir}/input/inputtest_drv.so
 %{_libdir}/xorg/modules/%{module_abi_dir}/libexa.so
 %{_libdir}/xorg/modules/%{module_abi_dir}/libfbdevhw.so
-#%%{_libdir}/xorg/modules/%{module_abi_dir}/libfb.so
+#%%{_libdir}/xorg/modules/%%{module_abi_dir}/libfb.so
 %{_libdir}/xorg/modules/%{module_abi_dir}/libglamoregl.so
 %{_libdir}/xorg/modules/%{module_abi_dir}/libshadow.so
 %{_libdir}/xorg/modules/%{module_abi_dir}/libshadowfb.so
@@ -443,6 +443,7 @@ rm -f %{buildroot}%{_sysconfdir}/X11/xorg.conf.d/*.debian
 %files Xephyr
 %{_bindir}/Xephyr
 %{_mandir}/man1/Xephyr.1*
+%{_mandir}/man1/Xkdrive.1*
 
 %files devel
 %doc COPYING
@@ -452,6 +453,9 @@ rm -f %{buildroot}%{_sysconfdir}/X11/xorg.conf.d/*.debian
 %dir %{_includedir}/xorg
 %{_includedir}/xorg/*.h
 %{_datadir}/aclocal/xorg-server.m4
+%dir %{_datadir}/xorg-server
+%dir %{_datadir}/xorg-server/abi
+%{_datadir}/xorg-server/abi/*
 
 %files source
 %{xserver_source_dir}
